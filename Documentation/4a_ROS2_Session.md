@@ -165,7 +165,7 @@ name and the Teacher username/path if required):
 
 ```bash
 scp ~/Desktop/UR5e_social_robotics/src/ur5e_gesture_control/motions/<motion_name>_moveit.yaml \
-  biorob@192.168.1.5:/home/biorob/Desktop/UR5e_social_robotics/src/ur5e_gesture_control/motions/
+  biorob@192.168.1.5:/home/biorob/UR5e_social_robotics/src/ur5e_gesture_control/motions/
 ```
 
 The file is read at request time, so copying it does not require a build. Use a
@@ -202,10 +202,11 @@ Teacher gestures directory; the Student sends only a gesture name.
 ros2 launch ur5e_gesture_control ur5e_gesture_server.launch.py execute:=false
 ```
 
-The default `gestures_dir` is:
+The launch derives the default `gestures_dir` from the Teacher workspace, so it
+works whether `UR5e_social_robotics` is directly in `$HOME` or under `Desktop`:
 
 ```text
-/home/biorob/Desktop/UR5e_social_robotics/src/ur5e_gesture_control/motions
+<UR5e_social_robotics>/src/ur5e_gesture_control/motions
 ```
 
 Only if the Teacher workspace is elsewhere, override it with
